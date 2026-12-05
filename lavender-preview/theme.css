@@ -1,0 +1,221 @@
+/* The switch belongs to the local preview only. */
+.theme-preview-toggle {
+  position: fixed;
+  z-index: 11;
+  inset: auto auto max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  max-width: calc(100% - 32px);
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--milk);
+  color: var(--navy);
+  cursor: pointer;
+  font: 500 .8rem Montserrat, "Segoe UI", sans-serif;
+}
+
+@media (max-width: 420px) {
+  .theme-preview-toggle {
+    inset-block: max(10px, env(safe-area-inset-top)) auto;
+    inset-inline: auto max(12px, env(safe-area-inset-right));
+  }
+}
+
+[data-palette="original"] {
+  --theme-accent: #18a7b5;
+  --theme-surface: #f3f1eb;
+  --theme-accent-on-dark: #082332;
+}
+
+[data-palette="lavender"] {
+  --theme-accent: #8972b2;
+  --theme-surface: #eee8f5;
+  --theme-accent-on-dark: #c5b3e6;
+  --theme-accent-ink: #6b548f;
+}
+
+[data-palette="peach"] {
+  --theme-accent: #b67d64;
+  --theme-surface: #f8e6da;
+  --theme-accent-on-dark: #f3c4aa;
+  --theme-accent-ink: #784c39;
+}
+
+[data-palette="apricot"] {
+  --theme-accent: #c47740;
+  --theme-surface: #f8dcc3;
+  --theme-accent-on-dark: #f2ba85;
+  --theme-accent-ink: #834820;
+}
+
+[data-palette="lime"] {
+  --theme-accent: #71852e;
+  --theme-surface: #e4edb8;
+  --theme-accent-on-dark: #d5e68a;
+  --theme-accent-ink: #495a1a;
+}
+
+[data-palette="coral"] {
+  --theme-accent: #b66c73;
+  --theme-surface: #f4dddc;
+  --theme-accent-on-dark: #e9afb3;
+  --theme-accent-ink: #803e49;
+}
+
+[data-palette="gold"] {
+  --theme-accent: #a08643;
+  --theme-surface: #f1e6c9;
+  --theme-accent-on-dark: #e5cb8d;
+  --theme-accent-ink: #69551f;
+}
+
+[data-palette="cornflower"] {
+  --theme-accent: #6479d8;
+  --theme-surface: #e7e9f8;
+  --theme-accent-on-dark: #b9c5fa;
+  --theme-accent-ink: #404fa1;
+}
+
+[data-palette="plum"] {
+  --theme-accent: #80536f;
+  --theme-surface: #efe2ea;
+  --theme-accent-on-dark: #e7b7d0;
+  --theme-accent-ink: #673a57;
+}
+
+:root[data-palette] .theme-preview-toggle {
+  background: var(--theme-surface);
+  border-color: var(--theme-accent);
+}
+
+:root[data-palette] :is(.service-position, .senior-age, .senior-price, .specialist-motto, .specialist-quote) {
+  color: var(--theme-accent-ink);
+}
+
+:root[data-palette] .service-position::after,
+:root[data-palette] :is(.senior-offer-inner, .senior-offer-copy, .specialist-experience, .specialist-quote) {
+  border-color: var(--theme-accent);
+}
+
+:root[data-palette] :is(.specialist-experience strong, .review-stars) {
+  color: var(--theme-accent);
+}
+
+:root[data-palette] :is(.senior-offer, .reviews, .reviews-cinematic, .contact-map, .legal-strip) {
+  background-color: var(--theme-surface);
+}
+
+:root[data-palette] .services .service-tab[aria-selected="true"],
+:root[data-palette] .contact-messengers .messenger-link:is(:hover, :focus-visible) {
+  background-color: var(--theme-surface);
+}
+
+:root[data-palette][data-visit-palette="light"] .first-visit :is(.section-title#visit-title span:last-child, .visit-summary),
+:root[data-palette][data-visit-palette="light"] .first-visit .visit-steps li::before {
+  color: var(--theme-accent-ink);
+}
+
+:root[data-palette][data-visit-palette="light"] .first-visit .visit-steps li {
+  border-color: var(--theme-accent);
+}
+
+:root[data-palette][data-visit-palette="contrast"] .first-visit {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+:root[data-palette][data-visit-palette="contrast"] .first-visit :is(.section-title#visit-title span:last-child, .visit-summary),
+:root[data-palette][data-visit-palette="contrast"] .first-visit .visit-steps li::before {
+  color: var(--theme-accent-on-dark);
+}
+
+:root[data-palette][data-visit-palette="contrast"] .first-visit .visit-steps li {
+  border-color: var(--theme-rule-on-dark);
+}
+
+:root[data-palette] .review-stars {
+  position: relative;
+}
+
+:root[data-palette] .review-stars::after {
+  content: "“" / "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  color: var(--theme-accent);
+  font-size: 2.5rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+:root[data-palette] :is(.faq h2 span, .faq-icon, .faq summary:hover, .contact-route > span) {
+  color: var(--theme-accent-ink);
+}
+
+:root[data-palette] .faq details[open] {
+  background-color: var(--theme-surface);
+}
+
+:root[data-palette] .contact-pin,
+:root[data-palette] .contact-pin::after {
+  border-color: var(--theme-accent-ink);
+}
+.theme-preview-panel {
+  width: min(440px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: clamp(14px, 4vw, 24px);
+  border-radius: 14px;
+}
+.theme-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.theme-preview-heading h2 { font-size: 1.1rem; }
+.theme-preview-heading button {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.palette-options, .visit-palette-options {
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.palette-options label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line-light);
+  font-size: .88rem;
+  cursor: pointer;
+}
+.theme-preview-panel input { accent-color: var(--navy); }
+.palette-swatches { display: flex; gap: 4px; }
+.palette-swatches i {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--theme-accent);
+}
+.palette-swatches i:nth-child(2) { background: var(--theme-surface); }
+.palette-swatches i:nth-child(3) { background: var(--theme-accent-on-dark); }
+.visit-palette-options { margin-top: 14px; font-size: .88rem; }
+.visit-palette-options legend { margin-bottom: 6px; font-weight: 600; }
+.visit-palette-options label { display: inline-flex; align-items: center; margin-inline-end: 12px; cursor: pointer; }
+.visit-palette-options:disabled label { cursor: default; }
+
+:root[data-palette] {
+  --theme-rule-on-dark: color-mix(in srgb, var(--theme-accent-on-dark) 45%, var(--navy));
+}

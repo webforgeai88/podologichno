@@ -7,6 +7,7 @@
   <meta name="description" content="ПОДОлогично — центр здоровой стопы в Раменском.">
   <title>ПОДОлогично — лёгкость каждого шага</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lavender-preview/theme.css">
   
   <script src="services.js" defer></script>
   <script src="reviews-gallery.js" defer></script>
@@ -302,6 +303,66 @@
   </div>
   <a class="booking floating-booking floating-booking--online" href="https://n1265925.yclients.ru/">Записаться онлайн <span aria-hidden="true">↗</span></a>
   <a class="booking floating-booking floating-booking--call" href="tel:+79851288551"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg>Консультация</a>
+  <button class="theme-preview-toggle" type="button" aria-haspopup="dialog" aria-controls="theme-preview-panel">Палитра</button>
+  <dialog class="theme-preview-panel" id="theme-preview-panel" aria-labelledby="theme-preview-title">
+    <form method="dialog" class="theme-preview-heading">
+      <h2 id="theme-preview-title">Палитра сайта</h2>
+      <button type="submit">Закрыть</button>
+    </form>
+    <fieldset class="palette-options" aria-label="Цветовая палитра">
+      <label data-palette="original">
+        <input type="radio" name="palette" value="original" checked>
+        <span>Оригинальная</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+      <label data-palette="lavender">
+        <input type="radio" name="palette" value="lavender">
+        <span>Лавандовая</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+      <label data-palette="peach">
+        <input type="radio" name="palette" value="peach">
+        <span>Нежный персик</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+      <label data-palette="apricot">
+        <input type="radio" name="palette" value="apricot">
+        <span>Тёплый абрикос</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+      <label data-palette="lime">
+        <input type="radio" name="palette" value="lime">
+        <span>Лаймовая свежесть</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+      <label data-palette="coral">
+        <input type="radio" name="palette" value="coral">
+        <span>Мягкий коралл</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+      <label data-palette="gold">
+        <input type="radio" name="palette" value="gold">
+        <span>Благородное золото</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+      <label data-palette="cornflower">
+        <input type="radio" name="palette" value="cornflower">
+        <span>Васильковая</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+      <label data-palette="plum">
+        <input type="radio" name="palette" value="plum">
+        <span>Глубокая слива</span>
+        <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+      </label>
+    </fieldset>
+    <fieldset class="visit-palette-options" disabled>
+      <legend>Первый визит</legend>
+      <label><input type="radio" name="visit-palette" value="light"> Светлый</label>
+      <label><input type="radio" name="visit-palette" value="contrast" checked> Контрастный</label>
+    </fieldset>
+  </dialog>
+  <script src="lavender-preview/theme.js" defer></script>
 </body>
 </html>
 
