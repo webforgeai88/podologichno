@@ -437,7 +437,7 @@ dialog p { margin: 9px 0; line-height: 1.5; font-size: .92rem; }
 }
 @media (max-width: 760px) {
   .first-visit { grid-template-columns: minmax(0, 1fr); }
-  .first-visit .visit-photo { width: min(100%, 420px); justify-self: start; }
+  .first-visit .visit-photo { order: -1; width: min(100%, 420px); justify-self: start; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1078,24 +1078,12 @@ html { scroll-padding-bottom: calc(68px + var(--booking-bottom)); }
 .floating-booking:hover { background-color: var(--azure-ink); }
 .floating-booking--call, .contact-booking { display: none; }
 .hero-booking { display: none; }
-@media (hover: hover) and (max-width: 760px) {
-  .hero-booking a:hover { border-color: currentColor; }
-}
 .hero-messengers { margin-top: 20px; font-size: .9rem; line-height: 1.55; }
 .hero-messengers .contact-messengers { margin-top: 4px; }
 @media (max-width: 760px) {
-  .hero-booking { display: flex; margin-top: 20px; }
-  .hero-booking a {
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 10px;
-    border-color: transparent;
-    color: var(--azure-ink);
-    font-weight: 500;
-  }
-  .hero-booking a svg { flex: none; }
-  .hero-booking a:is(:focus-visible, :active) { border-color: currentColor; }
-  .hero-messengers { margin-top: 10px; }
+  .hero-booking { display: flex; margin-top: 12px; }
+  .hero-messengers { margin-top: 18px; }
+  .hero-messengers .contact-messengers { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .floating-booking { transition: background-color 220ms ease; }
@@ -1350,9 +1338,8 @@ html { scroll-padding-bottom: calc(68px + var(--booking-bottom)); }
   .reviews.has-mobile-review-carousel { min-height: 0; }
   .has-mobile-review-carousel .review-stories {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0;
-    height: var(--mobile-review-height, auto);
     overflow: auto hidden;
     scroll-snap-type: x mandatory;
     overscroll-behavior-inline: contain;
@@ -1360,9 +1347,125 @@ html { scroll-padding-bottom: calc(68px + var(--booking-bottom)); }
   }
   .has-mobile-review-carousel :is(.review-pair, .review-pair-cards) { display: contents; }
   .has-mobile-review-carousel .review-pair-cards > li {
+    display: grid;
+    order: var(--mobile-review-order, 0);
     flex: 0 0 100%;
     min-width: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
+}
+
+.review-mobile-excerpt, .review-mobile-toggle { display: none; }
+@media (max-width: 760px) {
+  .review-mobile-excerpt:not([hidden]) { display: block; }
+  .review-mobile-toggle {
+    display: block;
+    justify-self: start;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--theme-accent-ink, var(--azure-ink));
+    font: inherit;
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+  }
+  .has-mobile-review-carousel .review-pair-cards article {
+    align-content: start;
+  }
+}
+
+.contact-mobile-copy, .contact-mobile-icon { display: none; }
+
+@media (max-width: 760px) {
+  .contact-screen {
+    --contact-accent: var(--theme-accent-ink, var(--azure-ink));
+    --contact-divider: color-mix(in srgb, var(--contact-accent) 32%, transparent);
+    min-height: 0;
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+  .contact-section { gap: 16px; }
+  .contact-heading { text-align: start; }
+  .contact-heading h2 { font-weight: 550; }
+  .contact-heading p { color: var(--contact-accent); font-size: .95rem; }
+  .contact-desktop-copy { display: none; }
+  .contact-mobile-copy { display: inline; }
+  .contact-mobile-icon {
+    display: block;
+    flex: none;
+    color: var(--contact-accent);
+  }
+  .contact-photo a { border-radius: 8px; overflow: hidden; }
+  .contact-screen .contact-section .contact-views .contact-map {
+    aspect-ratio: auto;
+    min-height: 0;
+    place-content: start;
+    justify-items: start;
+    gap: 2px;
+    padding: 2px 0 0;
+    background-color: transparent;
+    text-align: start;
+  }
+  .contact-map :is(.contact-pin, h3), .contact-address-fact { display: none; }
+  .contact-location { display: flex; align-items: center; gap: 10px; font-weight: 550; }
+  .contact-map .contact-route {
+    min-height: 40px;
+    margin-inline-start: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--contact-accent);
+    font-size: .875rem;
+    text-decoration: underline;
+  }
+  .contact-map .contact-route span { color: inherit; }
+  .contact-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 16px;
+    border-color: var(--contact-divider);
+  }
+  .contact-icon-fact { position: relative; padding-inline-start: 28px; }
+  .contact-icon-fact dt { color: var(--contact-accent); font-size: .85rem; }
+  .contact-icon-fact .contact-mobile-icon { position: absolute; inset: 2px auto auto 0; }
+  .contact-message-fact dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :is(.contact-facts, .hero-messengers) .contact-messengers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  :is(.contact-facts, .hero-messengers) .contact-messengers .messenger-link {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 6px;
+    border: 1px solid var(--contact-divider, color-mix(in srgb, var(--theme-accent-ink, var(--azure-ink)) 32%, transparent));
+    font-size: .85rem;
+  }
+  :is(.contact-facts, .hero-messengers) .contact-messengers .messenger-link img { width: 18px; height: 18px; }
+  .contact-section .contact-booking { display: flex; margin: 0; }
+  :is(.contact-booking, .hero-booking) a {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 14px;
+    gap: 8px;
+    border-color: transparent;
+    background: var(--azure-ink);
+    color: var(--white);
+    font-weight: 550;
+  }
+  :is(.contact-booking, .hero-booking) a:is(:hover, :active) { background: var(--navy-hover); }
+  .contact-footer { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; padding-top: 16px; border-color: var(--contact-divider); }
+  .contact-footer > a { width: min(100%, 185px); }
+  .contact-footer > a img { width: 100%; }
+  .contact-tagline { grid-column: auto; color: var(--navy); text-align: center; }
+  .contact-tagline span { color: inherit; }
+  .legal-strip p:first-child { flex-direction: column; gap: 4px; }
 }

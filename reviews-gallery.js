@@ -118,6 +118,39 @@ reviewEntrance.observe(reviewStage);
 const mobileReviews = matchMedia('(max-width: 760px)');
 const reviewReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const reviewSlides = reviewCards.flat();
+const longReviews = reviewSlides.filter(slide => slide.querySelector('.review-text').textContent.trim().length > 300);
+const shortReviews = reviewSlides.filter(slide => !longReviews.includes(slide));
+
+[...longReviews, ...shortReviews].forEach((slide, index) => {
+  slide.style.setProperty('--mobile-review-order', index);
+});
+
+const collapsibleReviews = longReviews.map((slide, index) => {
+  const fullText = slide.querySelector('.review-text');
+  const excerpt = document.createElement('p');
+  const toggle = document.createElement('button');
+  const text = fullText.textContent.trim();
+  const excerptEnd = text.lastIndexOf(' ', 260);
+
+  fullText.id = `review-full-text-${index + 1}`;
+  excerpt.className = 'review-text review-mobile-excerpt';
+  excerpt.textContent = text.slice(0, excerptEnd > 0 ? excerptEnd : 260) + '…';
+  toggle.className = 'review-mobile-toggle';
+  toggle.type = 'button';
+  toggle.setAttribute('aria-controls', fullText.id);
+  fullText.after(excerpt, toggle);
+
+  function setExpanded(expanded) {
+    fullText.hidden = mobileReviews.matches && !expanded;
+    excerpt.hidden = expanded || !mobileReviews.matches;
+    toggle.textContent = expanded ? 'Свернуть' : 'Читать полностью';
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+
+  toggle.addEventListener('click', () => setExpanded(fullText.hidden));
+  setExpanded(false);
+  return setExpanded;
+});
 const reviewCarouselControls = reviewsSection.querySelector('.review-carousel-controls');
 const reviewCarouselCount = reviewCarouselControls.querySelector('.review-carousel-count');
 const [previousReview, nextReview] = reviewCarouselControls.querySelectorAll('button');
@@ -128,10 +161,10 @@ function updateMobileReviewCarousel() {
 
   const slide = Math.min(reviewSlides.length - 1, Math.max(0,
     Math.round(reviewStage.scrollLeft / reviewStage.clientWidth)));
-  reviewStage.style.setProperty('--mobile-review-height', `${reviewSlides[slide].offsetHeight}px`);
   if (currentReviewSlide === slide) return;
 
   currentReviewSlide = slide;
+  collapsibleReviews.forEach(setExpanded => setExpanded(false));
   const current = String(slide + 1).padStart(2, '0');
   const total = String(reviewSlides.length).padStart(2, '0');
   reviewCarouselCount.textContent = `${current} / ${total}`;
@@ -153,7 +186,10 @@ reviewsSection.classList.add('has-mobile-review-carousel');
 previousReview.addEventListener('click', () => moveReviewCarousel(-1));
 nextReview.addEventListener('click', () => moveReviewCarousel(1));
 reviewStage.addEventListener('scroll', updateMobileReviewCarousel, { passive: true });
-mobileReviews.addEventListener('change', updateMobileReviewCarousel);
+mobileReviews.addEventListener('change', () => {
+  collapsibleReviews.forEach(setExpanded => setExpanded(false));
+  updateMobileReviewCarousel();
+});
 const reviewSlideResize = new ResizeObserver(updateMobileReviewCarousel);
 reviewSlides.forEach(slide => reviewSlideResize.observe(slide));
 updateMobileReviewCarousel();
