@@ -77,3 +77,42 @@ updateServiceMode();
 const serviceCopyResize = new ResizeObserver(alignServiceCopy);
 serviceCopyResize.observe(firstServiceCopy);
 serviceTitles.forEach(title => serviceCopyResize.observe(title));
+
+const serviceCarousel = servicesSection.querySelector('.service-panels');
+const serviceCarouselControls = servicesSection.querySelector('.service-carousel-controls');
+const serviceCarouselCount = serviceCarouselControls.querySelector('.service-carousel-count');
+const [previousService, nextService] = serviceCarouselControls.querySelectorAll('button');
+const mobileServices = matchMedia('(max-width: 760px)');
+const serviceReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let currentServiceSlide = 0;
+
+function updateServiceCarousel() {
+  if (!mobileServices.matches || !serviceCarousel.clientWidth) return;
+
+  const slide = Math.round(serviceCarousel.scrollLeft / serviceCarousel.clientWidth);
+  if (currentServiceSlide === slide) return;
+
+  currentServiceSlide = slide;
+  const current = String(slide + 1).padStart(2, '0');
+  const total = String(servicePanels.length).padStart(2, '0');
+  serviceCarouselCount.textContent = `${current} / ${total}`;
+  serviceCarouselCount.setAttribute('aria-label', `Услуга ${slide + 1} из ${servicePanels.length}`);
+  previousService.setAttribute('aria-disabled', String(slide === 0));
+  nextService.setAttribute('aria-disabled', String(slide === servicePanels.length - 1));
+}
+
+function moveServiceCarousel(direction) {
+  const target = currentServiceSlide + direction;
+  if (target < 0 || target >= servicePanels.length) return;
+  serviceCarousel.scrollTo({
+    left: target * serviceCarousel.clientWidth,
+    behavior: serviceReducedMotion.matches ? 'instant' : 'smooth',
+  });
+}
+
+servicesSection.classList.add('has-mobile-carousel');
+previousService.addEventListener('click', () => moveServiceCarousel(-1));
+nextService.addEventListener('click', () => moveServiceCarousel(1));
+serviceCarousel.addEventListener('scroll', updateServiceCarousel, { passive: true });
+mobileServices.addEventListener('change', updateServiceCarousel);
+new ResizeObserver(updateServiceCarousel).observe(serviceCarousel);

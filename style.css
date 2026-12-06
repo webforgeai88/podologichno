@@ -64,11 +64,12 @@ dialog p { margin: 9px 0; line-height: 1.5; font-size: .92rem; }
 .close { float: right; width: 34px; height: 34px; border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 1.5rem; line-height: 1; }
 .phone { display: inline-block; margin-block: 9px; font-weight: 700; text-underline-offset: .25em; }
 @media (max-width: 730px) {
-  .header { margin-inline: 18px; padding-block: 15px; }
-  nav a { font-size: .75rem; }
+  .header { display: grid; justify-content: stretch; gap: 10px; margin-inline: 18px; padding-block: 15px 10px; }
+  .header nav { justify-content: space-between; gap: 12px; }
+  .header nav a { display: flex; align-items: center; min-height: 36px; font-size: .85rem; white-space: nowrap; }
   .hero { display: flex; flex-direction: column; min-height: 100svh; }
-  .cover { position: relative; width: 100%; height: clamp(240px, 76vw, 430px); order: 2; object-position: right 60%; object-fit: cover; }
-  .intro { align-self: stretch; margin: auto 18px; padding-block: 29px; }
+  .cover { position: relative; width: 100%; height: clamp(240px, 76vw, 430px); order: 1; object-position: right 60%; object-fit: cover; }
+  .intro { order: 2; align-self: stretch; margin: auto 18px; padding-block: 29px; }
   h1 { font-size: clamp(3.25rem, 12vw, 5.2rem); }
   h1 span:last-child { margin-top: 4px; }
   .subtitle { margin-top: 22px; }
@@ -1075,7 +1076,27 @@ html { scroll-padding-bottom: calc(68px + var(--booking-bottom)); }
   background-image: linear-gradient(120deg, color-mix(in srgb, var(--navy) 23%, transparent), transparent);
 }
 .floating-booking:hover { background-color: var(--azure-ink); }
-.floating-booking--call, .hero-booking, .contact-booking { display: none; }
+.floating-booking--call, .contact-booking { display: none; }
+.hero-booking { display: none; }
+@media (hover: hover) and (max-width: 760px) {
+  .hero-booking a:hover { border-color: currentColor; }
+}
+.hero-messengers { margin-top: 20px; font-size: .9rem; line-height: 1.55; }
+.hero-messengers .contact-messengers { margin-top: 4px; }
+@media (max-width: 760px) {
+  .hero-booking { display: flex; margin-top: 20px; }
+  .hero-booking a {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-color: transparent;
+    color: var(--azure-ink);
+    font-weight: 500;
+  }
+  .hero-booking a svg { flex: none; }
+  .hero-booking a:is(:focus-visible, :active) { border-color: currentColor; }
+  .hero-messengers { margin-top: 10px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .floating-booking { transition: background-color 220ms ease; }
   .floating-booking::after {
@@ -1127,12 +1148,24 @@ html { scroll-padding-bottom: calc(68px + var(--booking-bottom)); }
   .floating-booking--call {
     display: inline-flex;
     min-height: 44px;
-    padding-inline: 16px;
+    min-width: 44px;
+    gap: 0;
+    padding-inline: 14px;
     font-size: 14px;
     font-weight: 500;
   }
+  .floating-call-label {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  .floating-booking--call:focus-visible .floating-call-label {
+    max-width: 8em;
+    margin-inline-start: 8px;
+    opacity: 1;
+  }
   .floating-booking--call svg { flex: none; }
-  .hero-booking { display: flex; margin: 20px 0 0; }
   .contact-booking { display: block; margin-top: 8px; font-weight: 550; }
   .contact-screen { padding-bottom: var(--mobile-cta-clearance); }
   .legal-strip { padding-inline: 18px; padding-bottom: var(--mobile-cta-clearance); }
@@ -1250,4 +1283,86 @@ html { scroll-padding-bottom: calc(68px + var(--booking-bottom)); }
   .faq { grid-template-columns: minmax(0, 1fr); }
   .faq-intro { position: static; }
   .faq h2 { font-size: clamp(2.35rem, 8vw, 3.25rem); }
+}
+
+.service-carousel-controls { display: none; }
+@media (max-width: 760px) {
+  .services.has-mobile-carousel .service-panels {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .services.has-mobile-carousel .service-panel {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .services.has-mobile-carousel .service-panel + .service-panel {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .services.has-mobile-carousel .service-position { display: none; }
+  .has-mobile-carousel .service-carousel-controls,
+  .has-mobile-review-carousel .review-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 16px;
+  }
+  .service-carousel-controls button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line-control);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    cursor: pointer;
+  }
+  .service-carousel-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
+  .service-carousel-count {
+    min-width: 7ch;
+    color: var(--theme-accent-ink, var(--azure-ink));
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+
+@media (max-width: 760px) and (hover: hover) {
+  .floating-booking--call:hover .floating-call-label {
+    max-width: 8em;
+    margin-inline-start: 8px;
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .floating-call-label { transition: max-width 220ms ease, margin 220ms ease, opacity 180ms ease; }
+}
+
+@media (max-width: 760px) {
+  .reviews.has-mobile-review-carousel { min-height: 0; }
+  .has-mobile-review-carousel .review-stories {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    height: var(--mobile-review-height, auto);
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .has-mobile-review-carousel :is(.review-pair, .review-pair-cards) { display: contents; }
+  .has-mobile-review-carousel .review-pair-cards > li {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
 }

@@ -114,3 +114,46 @@ window.addEventListener('resize', () => {
 });
 updateReviewsMode();
 reviewEntrance.observe(reviewStage);
+
+const mobileReviews = matchMedia('(max-width: 760px)');
+const reviewReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reviewSlides = reviewCards.flat();
+const reviewCarouselControls = reviewsSection.querySelector('.review-carousel-controls');
+const reviewCarouselCount = reviewCarouselControls.querySelector('.review-carousel-count');
+const [previousReview, nextReview] = reviewCarouselControls.querySelectorAll('button');
+let currentReviewSlide = -1;
+
+function updateMobileReviewCarousel() {
+  if (!mobileReviews.matches || !reviewStage.clientWidth) return;
+
+  const slide = Math.min(reviewSlides.length - 1, Math.max(0,
+    Math.round(reviewStage.scrollLeft / reviewStage.clientWidth)));
+  reviewStage.style.setProperty('--mobile-review-height', `${reviewSlides[slide].offsetHeight}px`);
+  if (currentReviewSlide === slide) return;
+
+  currentReviewSlide = slide;
+  const current = String(slide + 1).padStart(2, '0');
+  const total = String(reviewSlides.length).padStart(2, '0');
+  reviewCarouselCount.textContent = `${current} / ${total}`;
+  reviewCarouselCount.setAttribute('aria-label', `Отзыв ${slide + 1} из ${reviewSlides.length}`);
+  previousReview.setAttribute('aria-disabled', String(slide === 0));
+  nextReview.setAttribute('aria-disabled', String(slide === reviewSlides.length - 1));
+}
+
+function moveReviewCarousel(direction) {
+  const target = currentReviewSlide + direction;
+  if (target < 0 || target >= reviewSlides.length) return;
+  reviewStage.scrollTo({
+    left: target * reviewStage.clientWidth,
+    behavior: reviewReducedMotion.matches ? 'instant' : 'smooth',
+  });
+}
+
+reviewsSection.classList.add('has-mobile-review-carousel');
+previousReview.addEventListener('click', () => moveReviewCarousel(-1));
+nextReview.addEventListener('click', () => moveReviewCarousel(1));
+reviewStage.addEventListener('scroll', updateMobileReviewCarousel, { passive: true });
+mobileReviews.addEventListener('change', updateMobileReviewCarousel);
+const reviewSlideResize = new ResizeObserver(updateMobileReviewCarousel);
+reviewSlides.forEach(slide => reviewSlideResize.observe(slide));
+updateMobileReviewCarousel();
