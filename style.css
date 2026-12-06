@@ -1469,3 +1469,21 @@ html { scroll-padding-bottom: calc(68px + var(--booking-bottom)); }
   .contact-tagline span { color: inherit; }
   .legal-strip p:first-child { flex-direction: column; gap: 4px; }
 }
+
+.legal-links {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+.legal-links a {
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (max-width: 760px) {
+  .legal-links { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .legal-links a { padding-block: 7px; }
+}
