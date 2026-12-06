@@ -424,7 +424,15 @@ dialog p { margin: 9px 0; line-height: 1.5; font-size: .92rem; }
 .first-visit .visit-steps h3 { font-size: clamp(1.05rem, 1.35vw, 1.3rem); font-weight: 600; }
 .find-us .find-photo { width: min(100%, 480px); }
 @media (min-width: 761px) {
-  .first-visit { min-height: 100svh; padding-block: clamp(24px, 6svh, 74px); }
+  .first-visit {
+    align-items: start;
+    min-height: 100svh;
+    padding-block: clamp(24px, 6svh, 74px);
+  }
+  .first-visit .visit-photo {
+    position: sticky;
+    top: clamp(16px, 4svh, 40px);
+  }
 }
 @media (max-width: 760px) {
   .first-visit { grid-template-columns: minmax(0, 1fr); }
@@ -788,6 +796,7 @@ main:has(.service-track.is-cinematic) { --intro-overlap: 100svh; }
   font-size: clamp(1.85rem, 3.15vw, 3.5rem);
   text-wrap: balance;
 }
+.specialist-brand-accent { color: var(--azure); }
 .specialist-experience {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -816,8 +825,7 @@ main:has(.service-track.is-cinematic) { --intro-overlap: 100svh; }
 .specialist-story p + p { margin-top: 12px; }
 .specialist-story .specialist-quote {
   margin-top: 18px;
-  padding-inline-start: 14px;
-  border-inline-start: 2px solid var(--azure);
+  color: var(--azure-ink);
 }
 .specialist-motto { color: var(--azure-ink); }
 
@@ -997,7 +1005,8 @@ main:has(.service-track.is-cinematic) { --intro-overlap: 100svh; }
   font-size: .88rem;
 }
 .contact-footer img { display: block; width: min(100%, 185px); height: auto; }
-.contact-tagline { grid-column: -2 / -1; text-align: end; }
+.contact-tagline { grid-column: -2 / -1; text-align: end; font-size: .9375rem; font-weight: 500; }
+.contact-tagline span { color: var(--azure); }
 .section-title#services-title, .section-title#visit-title, .section-title#reviews-title {
   font-size: clamp(2.35rem, min(4.5vw, 6.6svh), 4.25rem);
   line-height: 1.04;
@@ -1184,6 +1193,11 @@ html { scroll-padding-bottom: calc(68px + var(--booking-bottom)); }
   text-decoration: none;
 }
 .faq-call:hover { background: var(--navy-hover); }
+.faq .faq-phone-link { display: none; }
+@media (max-width: 760px) {
+  .faq .faq-message-link { display: none; }
+  .faq .faq-phone-link { display: inline-flex; }
+}
 .faq-list { border-bottom: 1px solid var(--line); }
 .faq details { border-top: 1px solid var(--line); }
 .faq summary {

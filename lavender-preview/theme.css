@@ -87,12 +87,12 @@
   border-color: var(--theme-accent);
 }
 
-:root[data-palette] :is(.service-position, .senior-age, .senior-price, .specialist-motto, .specialist-quote) {
+:root[data-palette] :is(.service-position, .senior-age, .senior-price, .specialist-motto, .specialist-quote, .faq-help em) {
   color: var(--theme-accent-ink);
 }
 
 :root[data-palette] .service-position::after,
-:root[data-palette] :is(.senior-offer-inner, .senior-offer-copy, .specialist-experience, .specialist-quote) {
+:root[data-palette] :is(.senior-offer-inner, .senior-offer-copy, .specialist-experience) {
   border-color: var(--theme-accent);
 }
 
