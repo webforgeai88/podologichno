@@ -185,9 +185,7 @@
 :root[data-reading-room] .reading-panel-header form { flex-shrink: 0; }
 :root[data-reading-room] .actions.contact-messengers .messenger-link { overflow-wrap: anywhere; }
 :root[data-reading-room] .senior-price { white-space: normal; }
-:root[data-reading-room] .visit-consultation-price { white-space: normal; }
 @media (max-width: 760px) {
-  :root[data-reading-room] .visit-consultation { grid-template-columns: minmax(0, 1fr); }
   :root[data-reading-room] .hero .intro { padding-block: clamp(16px, 2.3svh, 24px); }
   :root[data-reading-room] .hero .subtitle { margin-block-start: 16px; line-height: 1.46; }
   :root[data-reading-room] .hero-messengers { margin-block-start: 12px; }

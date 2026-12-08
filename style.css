@@ -428,10 +428,11 @@ dialog p { margin: 9px 0; line-height: 1.5; font-size: .92rem; }
 }
 .visit-media .visit-photo { width: 100%; }
 .visit-consultation {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(12px, 2vw, 24px);
+  justify-content: space-between;
+  gap: 10px clamp(12px, 2vw, 24px);
   margin-block-start: clamp(18px, 2vw, 28px);
   padding-block: clamp(16px, 2vw, 24px);
   border-block: 1px solid var(--theme-accent);
@@ -450,10 +451,19 @@ dialog p { margin: 9px 0; line-height: 1.5; font-size: .92rem; }
 .visit-consultation-duration svg { flex: none; }
 .visit-consultation-price {
   color: var(--navy);
-  font-size: clamp(36px, 3vw, 40px);
+  font-size: clamp(1.8rem, 7vw, 2.5rem);
   font-weight: 500;
   line-height: 1.1;
-  white-space: nowrap;
+}
+.visit-consultation-note {
+  flex-basis: 100%;
+  font-size: .9rem;
+}
+@media (min-width: 761px) {
+  .visit-consultation > div { flex: 1 1 11rem; }
+}
+@media (max-width: 390px) {
+  .visit-consultation-price { font-size: clamp(1.6rem, 8vw, 1.8rem); }
 }
 .first-visit .visit-steps {
   margin-top: clamp(16px, 2.5svh, 28px);
