@@ -62,3 +62,37 @@
 :root[data-palette="peach"] .contact-pin::after {
   border-color: var(--theme-accent-ink);
 }
+
+[data-palette="peach"] .hero-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 10px;
+  color: var(--theme-accent-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@media (max-width: 730px) {
+  [data-palette="peach"] .hero-location {
+    margin-block-end: 8px;
+    font-size: 14px;
+  }
+}
+
+[data-palette="peach"] :is(.hero-messengers, .contact-facts) .contact-messengers .messenger-link {
+  font-size: 14px;
+}
+
+@media (min-width: 761px) {
+  [data-palette="peach"] :is(.contact-map .contact-route, .contact-facts dt, .contact-tagline span) {
+    color: color-mix(in srgb, var(--azure-ink) 90%, var(--navy));
+  }
+}
+
+@media (max-width: 760px) {
+  [data-palette="peach"] :is(.hero-booking, .contact-booking) a {
+    font-size: 15px;
+  }
+}

@@ -4,14 +4,50 @@
   <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow" data-publish>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="ПОДОлогично — центр здоровой стопы в Раменском.">
-  <title>ПОДОлогично — лёгкость каждого шага</title>
+  <title>Центр подологии в Раменском — ПОДОлогично</title>
+  <meta name="description" content="Центр подологии «ПОДОлогично» в Раменском. Первичная консультация, подологический педикюр и уход за стопами и ногтями для взрослых и детей. Запись онлайн.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ПОДОлогично">
+  <meta property="og:title" content="Лёгкость каждого шага — ПОДОлогично">
+  <meta property="og:description" content="Центр подологии в Раменском. Первичная консультация, подологический педикюр и уход за стопами и ногтями для взрослых и детей.">
+  <meta property="og:image" content="assets/og-podologichno.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ПОДОлогично. Лёгкость каждого шага. Центр подологии в Раменском.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "ПОДОлогично",
+      "description": "Центр подологии в Раменском. Первичная консультация, подологический педикюр и уход за стопами и ногтями.",
+      "telephone": "+79851288551",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Северное шоссе, 16а",
+        "addressLocality": "Раменское",
+        "addressRegion": "Московская область",
+        "addressCountry": "RU"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "10:00",
+        "closes": "21:00"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="peach.css">
+  <link rel="stylesheet" href="reading-settings.css">
   
+  <script src="desktop-carousel.js" defer></script>
   <script src="services.js" defer></script>
   <script src="reviews-gallery.js" defer></script>
   <script src="first-visit.js" defer></script>
+  <script src="floating-booking.js" defer></script>
+  <script src="reading-settings.js" defer></script>
 </head>
 <body>
   <main>
@@ -20,16 +56,28 @@
       <img class="cover" src="assets/hero.jpg" alt="" fetchpriority="high" width="1672" height="941">
       <header class="header">
         <a class="brand" href="./index.html"><img src="assets/logo.svg" alt="ПОДОлогично — центр здоровой стопы"></a>
-        <nav aria-label="Основная навигация">
+        <nav id="site-navigation" aria-label="Основная навигация">
           <a href="#services">Услуги</a>
           <a href="#specialist">О центре</a>
           <a href="#contacts">Контакты</a>
         </nav>
+        <div class="header-controls">
+          <button class="reading-eye reading-eye--header" type="button" aria-label="Настройки чтения" aria-haspopup="dialog" aria-controls="reading-settings">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </button>
+          <button class="header-menu-button" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-navigation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
       </header>
       <section class="intro" id="center" aria-labelledby="hero-title">
+        <p class="hero-location">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          г. Раменское
+        </p>
         <h1 id="hero-title"><span>Лёгкость</span> <span>каждого шага</span></h1>
         <p class="subtitle">Профессиональная забота о здоровье ваших стоп и ногтей</p>
-        <div class="hero-messengers"><p>Написать нам</p><div class="actions contact-messengers"><a class="messenger-link" href="https://max.ru/u/f9LHodD0cOLqhAXI5fXE8dlgfkOhep-W3wKOzjubKSXvhebKIF8sRgzB4fQ" target="_blank" rel="noopener noreferrer"><img src="assets/max-logo.png" width="22" height="22" alt="">MAX</a><a class="messenger-link" href="https://t.me/Podologeek" target="_blank" rel="noopener noreferrer"><img src="assets/telegram-logo.png" width="22" height="22" alt="">Telegram</a></div></div>
+        <div class="hero-messengers"><p>Написать нам</p><div class="actions contact-messengers"><a class="messenger-link" href="https://max.ru/u/f9LHodD0cOLqhAXI5fXE8dlgfkOhep-W3wKOzjubKSXvhebKIF8sRgzB4fQ" target="_blank" rel="noopener noreferrer"><img src="assets/max-logo-web.png" width="22" height="22" alt="">MAX</a><a class="messenger-link" href="https://t.me/Podologeek" target="_blank" rel="noopener noreferrer"><img src="assets/telegram-logo.png" width="22" height="22" alt="">Telegram</a></div></div>
         <div class="actions hero-booking"><a href="https://n1265925.yclients.ru/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6m8-6v6M4 11h16"/></svg>Записаться онлайн</a></div>
       </section>
     </div>
@@ -46,7 +94,7 @@
             <h3 id="service-title-01"><span>Не знаю, с чего</span> <span>начать уход</span></h3>
             <p class="service-description">Забота о себе начинается с первого шага. На консультации мы обсудим то, что вас беспокоит, расскажем о возможных вариантах ухода и вместе определим, с чего лучше начать.</p>
             </div>
-            <figure class="service-visual"><div class="service-photo"><img src="assets/care-01-consultation-notes.webp" width="1774" height="887" decoding="async" alt="Специалист обсуждает с клиентом записи на листе"></div><figcaption>Иллюстрация услуги</figcaption></figure>
+            <figure class="service-visual"><div class="service-photo"><img src="assets/care-01-consultation-notes.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Специалист обсуждает с клиентом записи на листе"></div></figure>
           </div>
           <div class="service-panel" id="service-panel-02" role="group" aria-labelledby="service-title-02">
             <div class="service-copy">
@@ -54,7 +102,7 @@
             <h3 id="service-title-02"><span>Педикюр</span> <span>и комплексный уход</span></h3>
             <p class="service-description">Здоровье стоп начинается с регулярного ухода. Бережная обработка ногтей и кожи стоп помогает устранить огрубевшие участки, снизить риск появления трещин и врастания ногтей, сохранить комфорт и лёгкость при ходьбе.</p>
             </div>
-            <figure class="service-visual"><div class="service-photo service-case service-case-square"><div><img src="assets/case-02-before-square.webp" decoding="async" alt="До обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-02-after-square.webp" decoding="async" alt="После обработки"><span aria-hidden="true">После</span></div></div><figcaption>Фото до и после обработки</figcaption></figure>
+            <figure class="service-visual"><div class="service-photo service-case service-case-square"><div><img src="assets/case-02-before-square.webp" width="1120" height="1120" loading="lazy" decoding="async" alt="Ногти стопы до подологического педикюра"><span aria-hidden="true">До</span></div><div><img src="assets/case-02-after-square.webp" width="1120" height="1120" loading="lazy" decoding="async" alt="Ногти стопы после подологического педикюра"><span aria-hidden="true">После</span></div></div></figure>
           </div>
           <div class="service-panel" id="service-panel-07" role="group" aria-labelledby="service-title-07">
             <div class="service-copy">
@@ -62,7 +110,7 @@
               <h3 id="service-title-07"><span>Обработка края</span> <span>ногтя</span></h3>
               <p class="service-description">Когда край ногтя давит на окружающую кожу, даже привычная ходьба может доставлять дискомфорт. Бережная обработка и удаление мешающего участка ногтевой пластины помогают уменьшить давление и вернуть комфорт при движении.</p>
             </div>
-            <figure class="service-visual"><div class="service-photo service-case service-case-square"><div><img src="assets/case-07-view-1-square.webp" decoding="async" alt="Край ногтя до обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-07-view-2-square.webp" decoding="async" alt="Край ногтя после обработки"><span aria-hidden="true">После</span></div></div><figcaption>Фото края ногтя</figcaption></figure>
+            <figure class="service-visual"><div class="service-photo service-case service-case-square"><div><img src="assets/case-07-view-1-square.webp" width="1120" height="1120" loading="lazy" decoding="async" alt="Край ногтя до обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-07-view-2-square.webp" width="1120" height="1120" loading="lazy" decoding="async" alt="Край ногтя после обработки"><span aria-hidden="true">После</span></div></div></figure>
           </div>
           <div class="service-panel" id="service-panel-03" role="group" aria-labelledby="service-title-03">
             <div class="service-copy">
@@ -70,7 +118,7 @@
             <h3 id="service-title-03"><span>Мозоли, трещины</span> <span>или натоптыши</span></h3>
             <p class="service-description">Повышенная нагрузка на стопы, неудобная обувь и сухость кожи могут стать причиной появления мозолей, трещин и натоптышей. Профессиональный уход помогает избавиться от избыточных ороговений, вернуть коже мягкость и поддерживать её естественную эластичность.</p>
             </div>
-            <figure class="service-visual"><div class="service-photo service-case service-case-square"><div><img src="assets/case-03-before-square.webp" decoding="async" alt="До обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-03-after-square.webp" decoding="async" alt="После обработки"><span aria-hidden="true">После</span></div></div><figcaption>Фото до и после обработки</figcaption></figure>
+            <figure class="service-visual"><div class="service-photo service-case service-case-square"><div><img src="assets/case-03-before-square.webp" width="1050" height="1050" loading="lazy" decoding="async" alt="Участок кожи стопы до обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-03-after-square.webp" width="1050" height="1050" loading="lazy" decoding="async" alt="Тот же участок стопы после обработки"><span aria-hidden="true">После</span></div></div></figure>
           </div>
           <div class="service-panel" id="service-panel-04" role="group" aria-labelledby="service-title-04">
             <div class="service-copy">
@@ -78,7 +126,7 @@
             <h3 id="service-title-04"><span>Ноготь изменил</span> <span>форму</span></h3>
             <p class="service-description">Тесная обувь, травмы и длительная нагрузка могут привести к изменению формы и толщины ногтевой пластины. Индивидуально подобранная обработка и коррекция помогают улучшить внешний вид ногтя и создать благоприятные условия для его дальнейшего роста.</p>
             </div>
-            <figure class="service-visual"><div class="service-photo service-case service-case-square"><div><img src="assets/case-04-before-square.webp" decoding="async" alt="До обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-04-after-square.webp" decoding="async" alt="После обработки"><span aria-hidden="true">После</span></div></div><figcaption>Фото до и после обработки</figcaption></figure>
+            <figure class="service-visual"><div class="service-photo service-case service-case-square"><div><img src="assets/case-04-before-square.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="Изменённый ноготь до обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-04-after-square.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="Тот же ноготь после обработки"><span aria-hidden="true">После</span></div></div></figure>
           </div>
           <div class="service-panel" id="service-panel-05" role="group" aria-labelledby="service-title-05">
             <div class="service-copy">
@@ -86,7 +134,7 @@
             <h3 id="service-title-05"><span>Грибок или псориаз</span> <span>на коже стоп</span></h3>
             <p class="service-description">При грибковой инфекции или псориазе кожа стоп может становиться сухой, грубой и склонной к шелушению. Деликатная обработка избыточных ороговений помогает поддерживать кожу в ухоженном состоянии и облегчает повседневный уход за стопами.</p>
             </div>
-            <figure class="service-visual"><div class="service-photo service-case service-case-square service-case-full-sole"><div><img src="assets/case-05-before-sole.webp" decoding="async" alt="До обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-05-after-sole.webp" decoding="async" alt="После обработки"><span aria-hidden="true">После</span></div></div><figcaption>Фото до и после обработки</figcaption></figure>
+            <figure class="service-visual"><div class="service-photo service-case service-case-square service-case-full-sole"><div><img src="assets/case-05-before-sole.webp" width="506" height="1015" loading="lazy" decoding="async" alt="Кожа подошвы до подологической обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-05-after-sole.webp" width="414" height="890" loading="lazy" decoding="async" alt="Кожа той же подошвы после обработки"><span aria-hidden="true">После</span></div></div></figure>
           </div>
           <div class="service-panel" id="service-panel-06" role="group" aria-labelledby="service-title-06">
             <div class="service-copy">
@@ -94,7 +142,7 @@
             <h3 id="service-title-06"><span>Стопы при диабете</span> <span>требуют ухода</span></h3>
             <p class="service-description">При сахарном диабете чувствительность стоп может снижаться, из-за чего даже небольшие повреждения кожи остаются незамеченными. Особое внимание к состоянию стоп, регулярный осмотр и деликатный уход с учётом рекомендаций врача помогают снизить риск повреждений.</p>
             </div>
-            <figure class="service-visual"><div class="service-photo service-case service-case-square service-case-full-sole"><div><img src="assets/case-06-before-sole.webp" decoding="async" alt="Стопа до обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-06-after-sole.webp" decoding="async" alt="Стопа после обработки"><span aria-hidden="true">После</span></div></div><figcaption>Фото до и после обработки</figcaption></figure>
+            <figure class="service-visual"><div class="service-photo service-case service-case-square service-case-full-sole"><div><img src="assets/case-06-before-sole.webp" width="889" height="1800" loading="lazy" decoding="async" alt="Стопа до обработки"><span aria-hidden="true">До</span></div><div><img src="assets/case-06-after-sole.webp" width="833" height="1800" loading="lazy" decoding="async" alt="Стопа после обработки"><span aria-hidden="true">После</span></div></div></figure>
           </div>
         </div>
         <div class="service-carousel-controls" role="group" aria-label="Переключение услуг">
@@ -123,7 +171,7 @@
     </aside>
     <section class="specialist" id="specialist" aria-labelledby="specialist-title">
       <figure class="specialist-portrait">
-        <img src="assets/anastasia-portrait.png" width="999" height="1575" loading="lazy" decoding="async" alt="Анастасия Розанова в тёмно-синей форме">
+        <img src="assets/anastasia-portrait-web.webp" width="999" height="1575" loading="lazy" decoding="async" alt="Анастасия Розанова в тёмно-синей форме">
       </figure>
       <div class="specialist-copy">
         <p class="specialist-intro">Давайте познакомимся</p>
@@ -133,7 +181,7 @@
           <p><strong>1684</strong> клиента</p>
         </div>
         <div class="specialist-story">
-          <p>Мы работаем с причиной проблемы, а не только с её внешними проявлениями.</p>
+          <p>Наши специалисты регулярно проходят обучение и повышают свою квалификацию. Мы работаем с причиной проблемы, а не только с её внешними проявлениями.</p>
           <p>Особое внимание уделяем грамотной консультации, на которой выясняем возможные причины возникшего состояния и составляем индивидуальный план восстановления. Вы получаете на руки чёткие рекомендации, перечень необходимых процедур, их стоимость, прогноз и предполагаемые сроки.</p>
           <p>При необходимости направляем к смежным специалистам — хирургу, дерматологу, ортопеду или эндокринологу. Подбираем профессиональный домашний уход, чтобы сохранить и продлить результат процедур.</p>
           <p>Безопасность — неотъемлемая часть нашей работы. Инструменты проходят все необходимые этапы стерилизации в соответствии с нормами СанПиН. Ведутся необходимые журналы контроля.</p>
@@ -155,7 +203,19 @@
         </ol>
         <p class="visit-summary"><em>Уже после первого визита вы будете понимать, что делать дальше, сколько времени может занять восстановление и как ухаживать за стопами дома.</em></p>
       </div>
-      <figure class="visit-photo"><img src="assets/first-visit-cabinet.png" width="1254" height="1254" loading="lazy" decoding="async" alt="Кресло и рабочее место подолога в центре"></figure>
+      <div class="visit-media">
+        <figure class="visit-photo"><img src="assets/first-visit-cabinet.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Кресло и рабочее место подолога в центре"></figure>
+        <div class="visit-consultation">
+          <div>
+            <h3>Первичная консультация</h3>
+            <p class="visit-consultation-duration">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              Около 30 минут
+            </p>
+          </div>
+          <p class="visit-consultation-price">1&nbsp;500&nbsp;₽</p>
+        </div>
+      </div>
     </section>
     <div class="closing-sequence">
     <div class="reviews-track" id="reviews">
@@ -282,7 +342,7 @@
         <div class="contact-views">
           <figure class="contact-photo">
             <a href="https://yandex.by/maps/org/podologichno/71704049123/gallery/?photos%5Bbusiness%5D=71704049123&amp;photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A13996387_2a0000019316b75e77cf6e054568eb8ada30" aria-label="Открыть фото фасада на Яндекс Картах">
-              <img src="assets/contact-facade-muted.webp" width="1120" height="756" loading="lazy" decoding="async" alt="Фасад здания с вывеской подологии и входом со стороны парковки">
+              <img src="assets/contact-facade-web.webp" width="1671" height="941" loading="lazy" decoding="async" alt="Фасад здания с вывеской подологии и входом со стороны парковки">
             </a>
             <figcaption>Вход с улицы · фото с Яндекс Карт</figcaption>
           </figure>
@@ -297,7 +357,7 @@
           <div class="contact-address-fact"><dt>Адрес</dt><dd>Северное шоссе, 16а</dd></div>
           <div class="contact-icon-fact"><dt><svg class="contact-mobile-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 3"/></svg>Режим работы</dt><dd>Пн–сб, 10:00–21:00</dd></div>
           <div class="contact-icon-fact contact-phone-fact"><dt><svg class="contact-mobile-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg>Телефон</dt><dd><a href="tel:+79851288551">+7 985 128-85-51</a></dd></div>
-          <div class="contact-message-fact"><dt>Написать нам</dt><dd><div class="actions contact-messengers"><a class="messenger-link" href="https://max.ru/u/f9LHodD0cOLqhAXI5fXE8dlgfkOhep-W3wKOzjubKSXvhebKIF8sRgzB4fQ" target="_blank" rel="noopener noreferrer"><img src="assets/max-logo.png" width="22" height="22" alt="">MAX</a><a class="messenger-link" href="https://t.me/Podologeek" target="_blank" rel="noopener noreferrer"><img src="assets/telegram-logo.png" width="22" height="22" alt="">Telegram</a></div></dd></div>
+          <div class="contact-message-fact"><dt>Написать нам</dt><dd><div class="actions contact-messengers"><a class="messenger-link" href="https://max.ru/u/f9LHodD0cOLqhAXI5fXE8dlgfkOhep-W3wKOzjubKSXvhebKIF8sRgzB4fQ" target="_blank" rel="noopener noreferrer"><img src="assets/max-logo-web.png" width="22" height="22" alt="">MAX</a><a class="messenger-link" href="https://t.me/Podologeek" target="_blank" rel="noopener noreferrer"><img src="assets/telegram-logo.png" width="22" height="22" alt="">Telegram</a></div></dd></div>
         </dl>
         <div class="actions contact-booking"><a href="https://n1265925.yclients.ru/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6m8-6v6M4 11h16"/></svg>Записаться онлайн</a></div>
       </section>
@@ -319,6 +379,29 @@
   </div>
   <a class="booking floating-booking floating-booking--online" href="https://n1265925.yclients.ru/">Записаться онлайн <span aria-hidden="true">↗</span></a>
   <a class="booking floating-booking floating-booking--call" href="tel:+79851288551" aria-label="Позвонить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg><span class="floating-call-label" aria-hidden="true">Позвонить</span></a>
+  <button class="reading-eye reading-eye--floating" type="button" aria-label="Настройки чтения" aria-haspopup="dialog" aria-controls="reading-settings" inert>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+  </button>
+  <dialog id="reading-settings" class="reading-panel" aria-labelledby="reading-title">
+    <div class="reading-panel-header">
+      <h2 id="reading-title">Настройки чтения</h2>
+      <form method="dialog">
+        <button class="reading-panel-close" type="submit" aria-label="Закрыть настройки чтения" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+    </div>
+    <fieldset class="reading-sizes">
+      <legend>Размер текста</legend>
+      <div class="reading-size-options">
+        <label><input type="radio" name="reading-size" value="100" checked><span>100%</span></label>
+        <label><input type="radio" name="reading-size" value="125"><span>125%</span></label>
+        <label><input type="radio" name="reading-size" value="150"><span>150%</span></label>
+      </div>
+    </fieldset>
+    <label class="reading-option"><input id="reading-contrast" type="checkbox"><span>Повышенная контрастность</span></label>
+    <button class="reading-reset" type="button">Сбросить настройки</button>
+  </dialog>
 </body>
 </html>
 
