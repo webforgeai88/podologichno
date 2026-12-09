@@ -26,13 +26,19 @@
   background-color: var(--theme-surface);
 }
 
+:root[data-palette="peach"] .first-visit {
+  --visit-accent-on-dark: #f3c4aa;
+  background-color: var(--navy);
+  color: var(--white);
+}
+
 :root[data-palette="peach"] .first-visit :is(.section-title#visit-title span:last-child, .visit-summary),
 :root[data-palette="peach"] .first-visit .visit-steps li::before {
-  color: var(--theme-accent-ink);
+  color: var(--visit-accent-on-dark);
 }
 
 :root[data-palette="peach"] .first-visit .visit-steps li {
-  border-color: var(--theme-accent);
+  border-color: color-mix(in srgb, var(--visit-accent-on-dark) 45%, var(--navy));
 }
 
 :root[data-palette="peach"] .review-stars {
